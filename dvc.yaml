@@ -1,0 +1,66 @@
+# DVC Pipeline Configuration
+# This file defines the ML pipeline stages that can be run with `dvc repro`
+
+stages:
+  # Stage 1: Data preprocessing
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+      - data/winequality-red.csv
+      - src/preprocess.py
+    outs:
+      - models/scaler.pkl
+    metrics:
+      - metrics/preprocess_metrics.json:
+          cache: false
+    plots:
+      - plots/data_distribution.png:
+          cache: false
+
+  # Stage 2: Train model
+  train:
+    cmd: python src/train.py --model-type random_forest --data-path data/winequality-red.csv
+    deps:
+      - data/winequality-red.csv
+      - src/train.py
+      - src/preprocess.py
+      - models/scaler.pkl
+    params:
+      - train.n_estimators
+      - train.max_depth
+      - train.min_samples_split
+    outs:
+      - models/model.pkl
+    metrics:
+      - metrics/train_metrics.json:
+          cache: false
+
+  # Stage 3: Evaluate model
+  evaluate:
+    cmd: python src/evaluate.py --model-path models/model.pkl --data-path data/winequality-red.csv --output metrics/evaluation_report.json
+    deps:
+      - models/model.pkl
+      - models/scaler.pkl
+      - data/winequality-red.csv
+      - src/evaluate.py
+    metrics:
+      - metrics/evaluation_report.json:
+          cache: false
+    plots:
+      - plots/confusion_matrix.png:
+          cache: false
+      - plots/feature_importance.png:
+          cache: false
+
+# Parameters file reference
+# Create a params.yaml file with these defaults:
+#
+# train:
+#   n_estimators: 100
+#   max_depth: 10
+#   min_samples_split: 5
+#   random_state: 42
+#
+# preprocess:
+#   test_size: 0.2
+#   random_state: 42

@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ml-production
+  labels:
+    name: ml-production
+    team: mlops
+    environment: production

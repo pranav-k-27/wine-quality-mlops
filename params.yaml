@@ -1,0 +1,23 @@
+# DVC Parameters Configuration
+# These parameters are tracked by DVC and can be tuned
+
+train:
+  n_estimators: 100
+  max_depth: 10
+  min_samples_split: 5
+  min_samples_leaf: 2
+  random_state: 42
+  model_type: random_forest
+
+preprocess:
+  test_size: 0.2
+  random_state: 42
+  scale_features: true
+
+evaluate:
+  threshold: 0.5
+  
+optuna:
+  n_trials: 50
+  timeout: null
+  optimize_metric: f1_score

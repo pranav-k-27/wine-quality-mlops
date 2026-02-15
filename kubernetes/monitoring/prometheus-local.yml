@@ -1,0 +1,16 @@
+# Prometheus configuration for local Docker Compose development
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  # Scrape Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Scrape Wine Quality Model API
+  - job_name: 'wine-quality-model'
+    static_configs:
+      - targets: ['wine-quality-api:8000']
+    metrics_path: '/metrics'

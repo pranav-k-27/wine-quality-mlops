@@ -1,0 +1,3 @@
+# This file keeps the data directory in git
+# The actual dataset will be downloaded separately
+# Download URL: https://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality-red.csv
