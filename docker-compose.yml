@@ -17,7 +17,7 @@ services:
       - SCALER_PATH=/app/models/scaler.pkl
       - MLFLOW_TRACKING_URI=http://mlflow:5000
     volumes:
-      - ./models:/app/models:ro
+      - ./src/models:/app/models:ro
     depends_on:
       - mlflow
     healthcheck:
